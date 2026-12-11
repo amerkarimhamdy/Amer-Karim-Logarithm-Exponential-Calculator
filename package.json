@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-logarithm-exponential",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Logarithms, exponential equations, growth, half life and compound interest, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
