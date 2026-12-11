@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim — Logarithm and Exponential Calculator</title>
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:26px 20px 8px;max-width:920px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+header p{color:var(--dim);margin:0;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h2{font-size:16px;margin:0 0 4px}
+.hint{color:var(--dim);font-size:13px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--dim);gap:4px}
+input,select{background:#0d1017;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:15px;width:130px}
+input.wide{width:220px}
+button{background:var(--acc);color:#08101c;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer}
+.out{margin-top:12px;font-size:15px}
+.out table{border-collapse:collapse;width:100%}
+.out td{padding:5px 8px;border-bottom:1px solid var(--line)}
+.out td:first-child{color:var(--dim);width:42%}
+.err{color:#ff8a8a}
+footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Logarithm and Exponential Calculator</h1>
+  <p>Logarithms in any base, solve a^x = b, check the log laws, and work exponential decay with half-life and compound growth. Built for Thanawiya algebra and the radioactivity chapter by Amer Karim.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1. Logarithm in any base</h2>
+    <p class="hint">Example: base 2 of 8 is 3 because 2³ = 8.</p>
+    <div class="row">
+      <label>Base<input id="lb" type="number" value="2" step="any"></label>
+      <label>Number<input id="lx" type="number" value="8" step="any"></label>
+      <button id="btnLog">Find log</button>
+    </div>
+    <div class="out" id="outLog"></div>
+  </section>
+  <section class="card">
+    <h2>2. Solve a^x = b</h2>
+    <p class="hint">Uses x = ln b / ln a. The base must be positive and not 1.</p>
+    <div class="row">
+      <label>a<input id="ea" type="number" value="3" step="any"></label>
+      <label>b<input id="eb" type="number" value="10" step="any"></label>
+      <button id="btnSolve">Solve for x</button>
+    </div>
+    <div class="out" id="outSolve"></div>
+  </section>
+  <section class="card">
+    <h2>3. Check the log laws</h2>
+    <p class="hint">Both sides of the product, quotient and power laws side by side.</p>
+    <div class="row">
+      <label>Base<input id="mb" type="number" value="10" step="any"></label>
+      <label>m<input id="mm" type="number" value="8" step="any"></label>
+      <label>n<input id="mn" type="number" value="2" step="any"></label>
+      <label>p<input id="mp" type="number" value="3" step="any"></label>
+      <button id="btnLaws">Compare both sides</button>
+    </div>
+    <div class="out" id="outLaws"></div>
+  </section>
+  <section class="card">
+    <h2>4. Half-life and decay</h2>
+    <p class="hint">N = N₀ (½)^(t/T). Add a target amount to get the time it takes.</p>
+    <div class="row">
+      <label>Start N₀<input id="hn" type="number" value="80" step="any"></label>
+      <label>Half-life T<input id="hT" type="number" value="5" step="any"></label>
+      <label>Time t<input id="ht" type="number" value="15" step="any"></label>
+      <label>Target amount (optional)<input id="hn1" type="number" value="10" step="any"></label>
+      <button id="btnDecay">Decay</button>
+    </div>
+    <div class="out" id="outDecay"></div>
+  </section>
+  <section class="card">
+    <h2>5. Compound growth</h2>
+    <p class="hint">A = P (1 + r/n)^(nt), with the continuous result for comparison.</p>
+    <div class="row">
+      <label>Principal P<input id="cp" type="number" value="1000" step="any"></label>
+      <label>Rate r (%)<input id="cr" type="number" value="5" step="any"></label>
+      <label>Times per year n<input id="cn" type="number" value="12" step="any"></label>
+      <label>Years<input id="cy" type="number" value="2" step="any"></label>
+      <button id="btnMoney">Grow it</button>
+    </div>
+    <div class="out" id="outMoney"></div>
+  </section>
+</main>
+<footer>Amer Karim · logarithm tool · results rounded to 6 decimals.</footer>
+<script src="lib.js"></script>
+<script>
+function $(id){ return document.getElementById(id); }
+function num(id){ var v = $(id).value; if (String(v).trim() === '') return NaN; return Number(v); }
+function fmt(v, dp){
+  if (v === null || v === undefined || !isFinite(v)) return '—';
+  var p = Math.pow(10, dp === undefined ? 4 : dp), r = Math.round(v * p) / p;
+  if (Object.is(r, -0)) r = 0;
+  return String(r);
+}
+function table(el, pairs){
+  var h = '<table>';
+  for (var i = 0; i < pairs.length; i++) h += '<tr><td>' + pairs[i][0] + '</td><td>' + pairs[i][1] + '</td></tr>';
+  el.innerHTML = h + '</table>';
+}
+function fail(el, m){ el.innerHTML = '<span class="err">' + m + '</span>'; }
+
+function d(r){ return r.ok; }
+$('btnLog').onclick = function(){
+  var b = num('lb'), x = num('lx'), r = LogLib.log(b, x);
+  if (!r.ok) { fail($('outLog'), r.reason); return; }
+  table($('outLog'), [['log base ' + fmt(b) + ' of ' + fmt(x), fmt(r.value, 6)], ['Meaning', fmt(b) + '^' + fmt(r.value, 6) + ' = ' + fmt(x)], ['Natural log ln x', fmt(Math.log(x), 6)], ['log base 10', fmt(Math.log10(x), 6)]]);
+};
+$('btnSolve').onclick = function(){
+  var a = num('ea'), b = num('eb'), r = LogLib.solveExp(a, b);
+  if (!r.ok) { fail($('outSolve'), r.reason); return; }
+  table($('outSolve'), [['Equation', fmt(a) + '^x = ' + fmt(b)], ['x = ln b / ln a', fmt(r.x, 6)], ['Check', fmt(a) + '^' + fmt(r.x, 6) + ' = ' + fmt(Math.pow(a, r.x), 6)]]);
+};
+$('btnLaws').onclick = function(){
+  var base = num('mb'), m = num('mm'), n = num('mn'), p = num('mp'), r = LogLib.laws(base, m, n, p);
+  if (!r.ok) { fail($('outLaws'), r.reason); return; }
+  table($('outLaws'), [
+    ['log(m n)  =  log m + log n', fmt(r.product.left, 6) + '  =  ' + fmt(r.product.right, 6)],
+    ['log(m / n)  =  log m − log n', fmt(r.quotient.left, 6) + '  =  ' + fmt(r.quotient.right, 6)],
+    ['log(m^p)  =  p log m', fmt(r.power.left, 6) + '  =  ' + fmt(r.power.right, 6)]
+  ]);
+};
+$('btnDecay').onclick = function(){
+  var n0 = num('hn'), T = num('hT'), t = num('ht'), r = LogLib.halfLife(n0, T, t);
+  if (!r.ok) { fail($('outDecay'), r.reason); return; }
+  var rows = [['Amount left', fmt(r.value, 6)], ['Fraction left', fmt(r.fraction, 6)], ['Half-lives passed', fmt(t / T, 4)], ['Decay constant k = ln2 / T', fmt(r.k, 6)]];
+  var n1 = num('hn1');
+  if (isFinite(n1)) { var q = LogLib.timeToReach(n0, n1, T); rows.push(['Time to fall to ' + fmt(n1), q.ok ? fmt(q.t, 4) : q.reason]); }
+  table($('outDecay'), rows);
+};
+$('btnMoney').onclick = function(){
+  var r = LogLib.compound(num('cp'), num('cr'), num('cn'), num('cy'));
+  if (!r.ok) { fail($('outMoney'), r.reason); return; }
+  table($('outMoney'), [['Amount after the time', fmt(r.amount, 2)], ['Interest earned', fmt(r.interest, 2)], ['If compounded continuously', fmt(r.continuous, 2)]]);
+};
+
+</script>
+</body>
+</html>
