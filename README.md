@@ -8,7 +8,7 @@ number on the page comes from `lib.js`, the file the test suite runs.
 Built by **Amer Karim**.
 
 - Live page: https://amerkarimhamdy.github.io/Amer-Karim-Logarithm-Exponential-Calculator/
-- Source: https://github.com/amerkarim114-hab/Amer-Karim-Logarithm-Exponential-Calculator
+- Source: https://github.com/amerkarimhamdy/Amer-Karim-Logarithm-Exponential-Calculator
 
 ## Worked examples the tests assert
 
