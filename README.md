@@ -58,3 +58,5 @@ test/        node:test suite against lib.js
 ## License
 
 MIT, Copyright (c) 2026 Amer Karim. See [LICENSE](LICENSE).
+
+الصفحة عربية بالكامل: العنوان والبطاقات والتلميحات وجداول النتائج ورسائل الرفض، مع عزل الأرقام في اتجاه من اليسار إلى اليمين.
